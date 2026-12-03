@@ -308,7 +308,7 @@ a { color: var(--brand); }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #021629; /* matches the hero image's own background */
+  background: #03141c; /* matches the hero image's own dark left edge */
   color: var(--on-storm);
   padding-block: var(--space-16);
   min-height: 520px;
