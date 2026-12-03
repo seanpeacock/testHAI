@@ -311,17 +311,17 @@ a { color: var(--brand); }
   background: #03141c; /* matches the hero image's own dark left edge */
   color: var(--on-storm);
   padding-block: var(--space-16);
-  min-height: 520px;
+  min-height: 640px;
 }
 .hero .container {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: var(--space-12);
 }
 .hero h1 {
   margin-top: var(--space-4);
-  font-size: clamp(40px, 6vw, 64px);
+  font-size: clamp(36px, 5vw, 60px);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -345,7 +345,7 @@ a { color: var(--brand); }
   line-height: 20px;
   color: var(--on-storm-muted);
 }
-/* Full-height artwork anchored right; its empty left third fades into the hero background behind the text. */
+/* Large full-height artwork anchored right. It fades into the hero background on the left (mask) and under the text (scrim). */
 .hero-motif {
   position: absolute;
   top: 0;
@@ -356,25 +356,39 @@ a { color: var(--brand); }
   object-fit: cover;
   object-position: right center;
   z-index: -1;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #03141c 0%, rgba(3, 20, 28, 0.85) 38%, rgba(3, 20, 28, 0) 72%);
 }
 
-/* Below this width the artwork no longer fits beside the headline, so it stacks under the text. */
+/* Below this width the artwork no longer fits beside the headline, so it sits full-bleed under the text and fades up into it. */
 @media (max-width: 1360px) {
-  .hero .container { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-bottom: 0; min-height: 0; }
+  .hero::after { display: none; }
   .hero-motif {
     position: static;
     z-index: auto;
     justify-self: stretch;
-    width: 100%;
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    margin-top: calc(-1 * var(--space-6));
     height: auto;
     aspect-ratio: 4 / 3;
     object-position: 100% center;
-    border-radius: var(--radius-lg, 16px);
-    -webkit-mask-image: none;
-    mask-image: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 35%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 35%);
   }
+}
+@media (min-width: 701px) and (max-width: 1360px) {
+  .hero-motif { aspect-ratio: 16 / 9; }
 }
 
 /* ---------- Services ---------- */
