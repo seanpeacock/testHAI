@@ -310,13 +310,13 @@ a { color: var(--brand); }
   overflow: hidden;
   background: #03141c; /* matches the hero image's own dark left edge */
   color: var(--on-storm);
-  padding-block: var(--space-16) var(--space-8);
+  padding-block: var(--space-16);
   min-height: 640px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 .hero .container {
-  flex: 1 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
@@ -372,16 +372,18 @@ a { color: var(--brand); }
     linear-gradient(0deg, #03141c 0%, rgba(3, 20, 28, 0) 26%),
     linear-gradient(90deg, #03141c 0%, rgba(3, 20, 28, 0.85) 38%, rgba(3, 20, 28, 0) 72%);
 }
-/* Sits at the foot of the hero, over the faded bottom of the artwork. */
+/* Centred band directly under the hero image; the artwork fades into its background. */
 .hero-caption {
-  margin-top: auto;
-  padding-top: var(--space-8);
+  margin: 0;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+  background: #03141c;
   text-align: center;
   font-family: var(--font-display);
   font-size: clamp(20px, 2.4vw, 28px);
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: 0.01em;
+  text-wrap: balance;
   color: var(--on-storm);
 }
 
@@ -389,7 +391,6 @@ a { color: var(--brand); }
 @media (max-width: 1360px) {
   .hero { padding-bottom: 0; min-height: 0; }
   .hero::after { display: none; }
-  .hero-caption { margin-top: 0; padding-block: var(--space-6) var(--space-12); }
   .hero-motif {
     position: static;
     z-index: auto;
